@@ -1,1 +1,63 @@
-# lantern-news
+# Lantern News
+
+This is where the news shown on every Lantern's Home page comes from.
+Each Lantern checks this page about once an hour (when it has internet)
+and shows the **5 newest items** listed in `index.txt`.
+
+This repository is public, so never put anything private here.
+
+## What is in here
+
+```
+index.txt                          the list of items Lantern shows, newest first
+news/
+  2026-12-16-reports-by-email.md   one news item (text)
+  2026-12-16-reports-by-email.png  its picture (optional)
+```
+
+## How to post a news item
+
+1. **Write the text file.** In the `news` folder, make a new file named
+   with today's date and a short name, all small letters, words joined
+   with dashes, ending in `.md`. Example: `news/2027-01-15-fortinet-support.md`
+
+2. **Fill it in like this:**
+
+   ```
+   title: Fortinet support
+   date: 2027-01-15
+   picture: 2027-01-15-fortinet-support.png
+
+   First paragraph of the news.
+
+   Second paragraph. Leave one empty line between paragraphs.
+   ```
+
+   - The first 3 lines are always `title:`, `date:` and `picture:`, in that order.
+   - `date:` is written year-month-day, like `2027-01-15`.
+   - Then one empty line, then the text.
+   - **Text only.** No bold, no links, no lists: Lantern shows the text
+     exactly as typed.
+   - No picture? Leave the line as just `picture:` with nothing after it.
+
+3. **Add the picture (optional).** Put it in the same `news` folder with
+   the **same name** as the text file, only the ending changes
+   (`.png` or `.jpg`). Maximum size **500 KB**. A wide picture
+   (like 640 x 360) looks best.
+
+4. **Add the item to `index.txt`.** Put its file name on the **first
+   line** (newest goes on top). One file name per line.
+
+5. **Save it to GitHub** (on github.com: "Commit changes"). Lanterns pick
+   it up within about an hour.
+
+## How to remove a news item
+
+Delete its line from `index.txt` and save. Lanterns stop showing it
+within about an hour. The files in `news` can stay; only what is listed
+in `index.txt` is shown.
+
+## Good to know
+
+- Only the first 5 lines of `index.txt` are shown. Older items further
+  down are simply not shown.
