@@ -1,6 +1,7 @@
 title: Reports by email
 date: 2026-12-16
 picture: 2026-12-16-reports-by-email.png
+tag: informative
 
 Scheduled runs can now email their report to up to 3 people. The report zip is attached: the PDF and the diagram for draw.io.
 
