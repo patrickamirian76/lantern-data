@@ -2,7 +2,7 @@
 
 This is where the news shown on every Lantern's Home page comes from.
 Each Lantern checks this page about once an hour (when it has internet)
-and shows the **5 newest items** listed in `index.txt`.
+and shows **5 items**: critical items first, then the newest informative ones.
 
 This repository is public, so never put anything private here.
 
@@ -27,13 +27,17 @@ news/
    title: Fortinet support
    date: 2027-01-15
    picture: 2027-01-15-fortinet-support.png
+   tag: informative
 
    First paragraph of the news.
 
    Second paragraph. Leave one empty line between paragraphs.
    ```
 
-   - The first 3 lines are always `title:`, `date:` and `picture:`, in that order.
+   - The first 4 lines are always `title:`, `date:`, `picture:` and `tag:`, in that order.
+   - `tag:` is `informative` for everything you write. `critical` is used only
+     by the lantern-bots program (see "Critical items" below). An item with no
+     `tag:` line counts as informative.
    - `date:` is written year-month-day, like `2027-01-15`.
    - Then one empty line, then the text.
    - **Text only.** No bold, no links, no lists: Lantern shows the text
@@ -51,6 +55,18 @@ news/
 5. **Save it to GitHub** (on github.com: "Commit changes"). Lanterns pick
    it up within about an hour.
 
+## Critical items
+
+Critical items are Cisco and Meraki advisories that Cisco scores 10 out of 10.
+They are **not written by hand**. The lantern-bots program on Patrick's own
+server adds them here by itself, keeps them at the top of `index.txt`, and
+removes them 7 days after posting. There are never more than 5 of them.
+Lantern shows them first with a red icon. They can take all 5 places, and the
+newest informative items fill whatever places are left.
+
+Informative items (blue icon) are never removed, so this repo keeps the history
+of Lantern.
+
 ## How to remove a news item
 
 Delete its line from `index.txt` and save. Lanterns stop showing it
@@ -59,5 +75,5 @@ in `index.txt` is shown.
 
 ## Good to know
 
-- Only the first 5 lines of `index.txt` are shown. Older items further
-  down are simply not shown.
+- Lantern reads `index.txt` from the top until it has found 5 informative
+  items. Older items further down are simply not shown.
