@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false      # one old line never hides another
       matrix:
-        line: ["news", "mac list"]      # the lines that must be in data/last-good.txt
+        line: ["news", "mac list", "dates"]      # the lines that must be in data/last-good.txt
     steps:
       - uses: actions/checkout@v6
       - run: python3 .github/check_last_good.py "$LINE"
